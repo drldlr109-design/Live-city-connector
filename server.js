@@ -3,13 +3,14 @@ import express from "express";
 import { WebSocketServer, WebSocket } from "ws";
 
 const app = express();
+app.use(express.static("."));
 app.use(express.json());
 
 const clients = new Set();
 const processed = new Set();
 
 app.get("/", (req, res) => {
-  res.send("LIVE CITY CONNECTOR ONLINE");
+  res.sendFile(process.cwd() + "/live-city.html");
 });
 
 app.post("/event", (req, res) => {
